@@ -21,6 +21,9 @@ Use this file for delivery status. [CLAUDE.md](CLAUDE.md) preserves earlier prop
 - [x] Verify the exact app catalog client against the local publication server. A temporary .NET harness confirmed download, revalidation, live update, invalid publication rejection, and rollback.
 - [x] Review official Dunkin' seasonal listing and customization evidence. Leave unverified combinations unavailable.
 
+- [x] Verify the live revision update on the Pixel 7 Pro Android emulator. The owner confirmed version .2 appeared.
+- [x] Add two source-verified Medium Hot Coffee variants to the Dunkin' preview snapshot.
+
 ## In progress
 
 - [ ] Verify store-level availability before making a location-specific claim. The pilot has a national seasonal listing.
@@ -31,7 +34,7 @@ Use this file for delivery status. [CLAUDE.md](CLAUDE.md) preserves earlier prop
 ## Next
 
 - [ ] Compare the existing SQL-backed API with a small hosted HTTPS catalog. Measure first load and repeat load and test a failed refresh.
-- [ ] Verify the Android app can load a new menu version without a rebuild. Check that invalid downloads leave the last valid menu available and that an earlier version can be restored.
+- [ ] Verify the five-item snapshot on Android and add a single-choice control to preview the two milk variants. Android rollback remains to be checked separately.
 - [ ] Verify an ingredient replacement, item-specific choice limits, and a split drink using source-backed portions and availability.
 - [ ] Add the other seven restaurants and establish a review routine for promos and verified Midwest differences.
 - [ ] Confirm daily tray reset, local retention, and backup behavior.
@@ -62,5 +65,7 @@ Keep missing nutrition distinct from zero. Catalog publication requires source a
 | 2026-11-30 | Verified Android outage fallback and rehearsed a static catalog update locally. | One running server served two versions, rejected an invalid candidate, and rolled back. The Android live-update check and production HTTPS hosting remain open. |
 
 | 2026-11-30 | Verified the exact app client against a live local catalog server and reviewed official Dunkin sources. | The harness saw revision .2 and rollback to .1. Android screen automation could not independently confirm the version update. Added AGENTS.md for future chats. |
+
+| 2026-11-30 | The owner confirmed Android loaded revision .2. Added the first Medium Hot Coffee milk variants in revision .3. | Cross-checked the cream and oatmilk values against the original PDF table columns. The variants remain separate rows in the preview. |
 
 Update this checklist and work log when a major step changes status. Before committing, explain the scope, why it matters, and verification. Include recovery notes in the commit message and request approval before pushing.

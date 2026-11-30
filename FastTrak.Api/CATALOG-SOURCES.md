@@ -30,7 +30,7 @@ From the repository root, run:
 python -B FastTrak.Api/Catalog/validate_catalog.py FastTrak.Api/Catalog/dunkin.pilot.json
 ```
 
-The snapshot contains the three source-reported Cookie Butter Cold Brew sizes on page 1.
+The snapshot contains the three Cookie Butter Cold Brew sizes on page 1 and two Medium Hot Coffee variants from page 26.
 The source lists them as limited-time products. Store availability and end dates remain
 unverified. Nutrition values use kcal, grams, and milligrams as named in the JSON. Use
 null when a source value is unavailable. The validator checks structure and units,
@@ -52,10 +52,9 @@ dotnet run --project .\FastTrak.Api\FastTrak.Api.csproj --launch-profile http --
 
 1. Run the MAUI app in Debug on the Android emulator.
 2. On Home, open **Catalog preview** from the toolbar or overflow menu. Tap **Refresh menu**.
-3. Confirm that Cookie Butter Cold Brew shows Small, Medium, and Large with 220, 280,
-   and 390 kcal respectively.
+3. Confirm that Cookie Butter Cold Brew shows 220, 280, and 390 kcal. The two Medium Hot Coffee entries should show 90 kcal with cream and 30 kcal with oatmilk.
 4. Tap **Refresh menu** again. It should say that the saved menu is up to date.
-5. Stop the development API and tap **Refresh menu** again. The last three rows
+5. Stop the development API and tap **Refresh menu** again. The last five rows
    should still be displayed with a refresh-failed message.
 
 Only the Debug Android manifest permits cleartext access to the emulator host alias. The
@@ -75,7 +74,7 @@ python -B $tool publish $pilot $live
 python -B $tool serve $live
 ```
 
-After the emulator loads version 2026-11-30.1, open a second terminal in the repository
+After the emulator loads version 2026-11-30.3, open a second terminal in the repository
 root and publish a test revision. This changes the catalog version and preserves the
 restaurant's nutrition values.
 
@@ -84,12 +83,12 @@ $pilot = ".\FastTrak.Api\Catalog\dunkin.pilot.json"
 $tool = ".\FastTrak.Api\Catalog\catalog_preview.py"
 $live = Join-Path $env:TEMP "fasttrak-dunkin-live.json"
 $candidate = Join-Path $env:TEMP "fasttrak-dunkin-candidate.json"
-(Get-Content $pilot -Raw).Replace('"2026-11-30.1"', '"2026-11-30.2"') |
+(Get-Content $pilot -Raw).Replace('"2026-11-30.3"', '"2026-11-30.4"') |
     Set-Content $candidate -Encoding ascii
 python -B $tool publish $candidate $live
 ```
 
-Refresh on the emulator. The new version should appear with the same three servings.
+Refresh on the emulator. The new version should appear with the same five servings.
 To roll back, run `python -B $tool publish $pilot $live` and refresh again. Keep the
 original candidate available for rollback. A failed validation leaves the served
 snapshot in place. The publisher replaces the file atomically after validation.
@@ -115,3 +114,5 @@ Reviewed November 30, 2026.
   Coffee are unavailable in decaf. Keep half-decaf out of this Cold Brew pilot.
   Half regular and half decaf for a separate hot coffee order still needs evidence
   that the combination is offered and that its serving inputs are comparable.
+
+The two Medium Hot Coffee variants appear as separate preview rows. They are published finished drinks and do not represent additive nutrition or an inferred ingredient portion. A single-choice control is the next pilot step.

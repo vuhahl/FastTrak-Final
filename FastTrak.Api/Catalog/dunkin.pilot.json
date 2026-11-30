@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-11-30.1",
+  "catalogVersion": "2026-11-30.3",
   "restaurantId": "dunkin",
   "market": "US",
   "source": {
@@ -32,6 +32,22 @@
       "availability": "limited-time",
       "sourcePage": 1,
       "nutrition": { "caloriesKcal": 390, "proteinGrams": 3, "carbohydrateGrams": 56, "fatGrams": 16, "sodiumMilligrams": 160 }
+    },
+    {
+      "id": "hot-coffee-cream-medium",
+      "name": "Hot Coffee with Cream",
+      "serving": "Medium",
+      "availability": "permanent",
+      "sourcePage": 26,
+      "nutrition": { "caloriesKcal": 90, "proteinGrams": 2, "carbohydrateGrams": 1, "fatGrams": 9, "sodiumMilligrams": 40 }
+    },
+    {
+      "id": "hot-coffee-oatmilk-medium",
+      "name": "Hot Coffee with Oatmilk",
+      "serving": "Medium",
+      "availability": "permanent",
+      "sourcePage": 26,
+      "nutrition": { "caloriesKcal": 30, "proteinGrams": 1, "carbohydrateGrams": 5, "fatGrams": 1, "sodiumMilligrams": 35 }
     }
   ]
 }
