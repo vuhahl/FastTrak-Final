@@ -97,3 +97,21 @@ snapshot in place. The publisher replaces the file atomically after validation.
 The rehearsal server binds to loopback and serves just the pilot route. It is a local
 test tool. Public hosting, HTTPS, publishing access, and the live menu data review are
 separate milestones.
+
+## Dunkin menu and customization evidence
+
+Reviewed November 30, 2026.
+
+- [Cookie Butter Cold Brew](https://www.dunkindonuts.com/menu/categories/holiday-faves/cookie-butter-cold-brew/)
+  appears on the official seasonal menu. The [holiday announcement](https://news.dunkindonuts.com/news/dunkin-holiday-menu-november-2026)
+  confirms its November 4 return. Individual Midwest store stock and a reliable end date remain unverified.
+- [The current nutrition guide, page 26](https://assets.ctfassets.net/ubkcphxhphh0/7rROjtYxvOHQdLBTpamhuC/bbe6e300983a1fb1b5beb76ab4879556/DD_W8_nutrition_guide.pdf#page=26)
+  lists finished hot coffee variants with cream, oatmilk, skim milk, and whole milk by size.
+  [Dunkin's non-dairy menu notes](https://news.dunkindonuts.com/blog/dunkin-non-dairy-menu-items)
+  also identify milk choices for hot and iced coffee. Use finished nutrition for the
+  same size and recipe when switching the milk choice. A plain hot coffee row and a
+  cream-and-sugar row describe different recipes. Do not infer custom pour sizes.
+- [Dunkin's FAQ](https://www.dunkindonuts.com/contact-us/) says Cold Brew and Frozen
+  Coffee are unavailable in decaf. Keep half-decaf out of this Cold Brew pilot.
+  Half regular and half decaf for a separate hot coffee order still needs evidence
+  that the combination is offered and that its serving inputs are comparable.

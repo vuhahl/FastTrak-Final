@@ -18,9 +18,12 @@ Use this file for delivery status. [CLAUDE.md](CLAUDE.md) preserves earlier prop
 
 - [x] Rehearse static catalog publication on loopback. Verify conditional reads, a live version change, rejection of an invalid candidate, and rollback.
 
+- [x] Verify the exact app catalog client against the local publication server. A temporary .NET harness confirmed download, revalidation, live update, invalid publication rejection, and rollback.
+- [x] Review official Dunkin' seasonal listing and customization evidence. Leave unverified combinations unavailable.
+
 ## In progress
 
-- [ ] Confirm the pilot against the restaurant's live menu before publication and document gaps in milk swap and half-decaf evidence.
+- [ ] Verify store-level availability before making a location-specific claim. The pilot has a national seasonal listing.
 - [x] Verify the first download and save on the Pixel 7 Pro Android emulator. The owner confirmed all three sizes were displayed.
 - [x] Verify revalidation on the Android emulator. The owner confirmed the saved menu was reported up to date.
 - [x] Verify that the Android preview retains the saved menu while the API is stopped. The owner confirmed the expected fallback message.
@@ -57,5 +60,7 @@ Keep missing nutrition distinct from zero. Catalog publication requires source a
 | 2026-11-30 | The owner verified the first pilot download on the Pixel 7 Pro Android emulator. | Screenshot showed all three sizes and the successful save message. A second refresh confirmed the saved menu was up to date. The owner confirmed the expected API-down fallback message. |
 
 | 2026-11-30 | Verified Android outage fallback and rehearsed a static catalog update locally. | One running server served two versions, rejected an invalid candidate, and rolled back. The Android live-update check and production HTTPS hosting remain open. |
+
+| 2026-11-30 | Verified the exact app client against a live local catalog server and reviewed official Dunkin sources. | The harness saw revision .2 and rollback to .1. Android screen automation could not independently confirm the version update. Added AGENTS.md for future chats. |
 
 Update this checklist and work log when a major step changes status. Before committing, explain the scope, why it matters, and verification. Include recovery notes in the commit message and request approval before pushing.
