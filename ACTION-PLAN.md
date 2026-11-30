@@ -1,4 +1,4 @@
-﻿# FastTrak action plan and work log
+# FastTrak action plan and work log
 
 Use this file for delivery status. [CLAUDE.md](CLAUDE.md) preserves earlier proposals and project background. The API work is on feature/api-migration.
 
@@ -10,10 +10,12 @@ Use this file for delivery status. [CLAUDE.md](CLAUDE.md) preserves earlier prop
 - [x] Record the owner's successful Pixel 7 Pro emulator launch and four-item My Tray result.
 - [x] Inventory official menu and nutrition entry points for all eight restaurants in [Catalog sources](FastTrak.Api/CATALOG-SOURCES.md).
 
+- [x] Create a versioned, source-linked Dunkin' pilot and validate it offline. The pilot covers three sizes of one documented seasonal drink.
+
 ## In progress
 
-- [ ] Prepare the Dunkin' pilot. Confirm a small sample against the official guide, including portions, publication dates, and nutrient units. Document gaps in milk swap and half-decaf evidence.
-- [ ] Define a versioned catalog format and validate the pilot dataset before serving it.
+- [ ] Confirm the pilot against the restaurant's live menu before publication and document gaps in milk swap and half-decaf evidence.
+- [ ] Serve the validated pilot through a read-only catalog endpoint for emulator testing.
 
 ## Next
 
@@ -37,5 +39,7 @@ Keep missing nutrition distinct from zero. Catalog publication requires source a
 | 2026-11-30 | Removed advertising and food search on the separate integration-removal branch. | Android compiled. The owner later confirmed the app ran on their emulator and shared My Tray output. |
 | 2026-11-30 | Created a separate checkout of the existing API branch and documented eight official source entry points in commit ee4b99b. | No menu rows were imported. Dunkin' is the first source to validate. |
 | 2026-11-30 | Moved delivery tracking into this file and kept CLAUDE.md for historical context. | The next engineering deliverable is a validated Dunkin' sample and a catalog format. |
+
+| 2026-11-30 | Added the versioned Dunkin' snapshot and offline validator. | The valid sample passed. Invalid fields, dates, URLs, IDs, and nutrient values were rejected. The snapshot is not publicly served. |
 
 Update this checklist and work log when a major step changes status. Before committing, explain the scope, why it matters, and verification. Include recovery notes in the commit message and request approval before pushing.

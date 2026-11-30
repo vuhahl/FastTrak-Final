@@ -21,3 +21,19 @@ Reviewed November 30, 2026. FastTrak will use U.S. national menus as the baselin
 - Verify a menu update reaches FastTrak without a new app build and that a failed refresh preserves the saved menu.
 - Treat finished drink variants as measured source entries. Calculate ingredient replacements or half-decaf splits only when portion and availability evidence supports the rule.
 - Use a public read-only endpoint over HTTPS. Keep publishing access separate and keep tray data on the device.
+
+## Validate the pilot locally
+
+From the repository root, run:
+
+```powershell
+python -B FastTrak.Api/Catalog/validate_catalog.py FastTrak.Api/Catalog/dunkin.pilot.json
+```
+
+The snapshot contains the three source-reported Cookie Butter Cold Brew sizes on page 1.
+The source lists them as limited-time products. Store availability and end dates remain
+unverified. Nutrition values use kcal, grams, and milligrams as named in the JSON. Use
+null when a source value is unavailable. The validator checks structure and units,
+while source comparison and availability review remain manual.
+
+The snapshot is a development sample. It does not replace the SQL seed or appear in the API.
