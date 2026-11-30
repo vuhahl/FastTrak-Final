@@ -116,3 +116,23 @@ Reviewed November 30, 2026.
   that the combination is offered and that its serving inputs are comparable.
 
 The Medium Hot Coffee picker uses two published finished-drink rows. Selecting an option replaces the visible nutrition. A new Debug build is required for choiceGroups. An older preview rejects the extra field and keeps its last validated copy.
+
+## Pilot delivery decision
+
+The Pixel 7 Pro API 33 emulator displayed 90 kcal for Cream and 30 kcal after
+switching to Oatmilk. Only the selected nutrition appeared. An unchanged refresh
+retained the selection. If a redeployed app still shows the older separate rows,
+rebuild and redeploy from the API checkout. An APK install can leave an older Visual
+Studio fast-deployment assembly active on an existing emulator.
+
+For revision .4, the local static rehearsal and development ASP.NET endpoint
+returned the same bytes and ETag. Both answered a matching repeat request with
+HTTP 304 and no body. The comparison verifies the delivery contract. It does not
+measure production latency. The static rehearsal did not need SQL. ASP.NET still
+needed its existing database during startup.
+
+Use a hosted HTTPS static catalog for the next staging test. Prepare a small index
+and one validated snapshot per restaurant. Keep publish permissions separate from
+public reads, preserve an earlier revision for rollback, and confirm how the host
+handles ETags and request logs. Keep the existing restaurant API available during
+evaluation. No hosting service is configured yet.

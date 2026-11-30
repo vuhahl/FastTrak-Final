@@ -27,6 +27,9 @@ Use this file for delivery status. [CLAUDE.md](CLAUDE.md) preserves earlier prop
 - [x] Verify revision .3 on Android. The owner confirmed the five-item snapshot appeared.
 - [x] Add a catalog-defined single-choice milk picker with publisher and client validation.
 
+- [x] Verify the one-choice milk picker on the Pixel 7 Pro API 33 emulator. Cream showed 90 kcal, Oatmilk replaced it with 30 kcal, and an unchanged refresh retained Oatmilk.
+- [x] Compare the static and ASP.NET pilot over local HTTP. Both returned the same snapshot and ETag, and both returned an empty HTTP 304 on revalidation.
+
 ## In progress
 
 - [ ] Verify store-level availability before making a location-specific claim. The pilot has a national seasonal listing.
@@ -36,8 +39,8 @@ Use this file for delivery status. [CLAUDE.md](CLAUDE.md) preserves earlier prop
 
 ## Next
 
-- [ ] Compare the existing SQL-backed API with a small hosted HTTPS catalog. Measure first load and repeat load and test a failed refresh.
-- [ ] Verify the milk picker on Android. Select Cream, switch to Oatmilk, and confirm the values are replaced. Android rollback remains to be checked separately.
+- [ ] Stage the static catalog over HTTPS and compare first load, repeat load, and failed refresh on a device. Keep the existing ASP.NET restaurant routes available during evaluation.
+- [ ] Verify Android rollback by returning to a previously validated catalog. The local publisher and app client harness already passed this check.
 - [ ] Verify an ingredient replacement, item-specific choice limits, and a split drink using source-backed portions and availability.
 - [ ] Add the other seven restaurants and establish a review routine for promos and verified Midwest differences.
 - [ ] Confirm daily tray reset, local retention, and backup behavior.
@@ -72,5 +75,7 @@ Keep missing nutrition distinct from zero. Catalog publication requires source a
 | 2026-11-30 | The owner confirmed Android loaded revision .2. Added the first Medium Hot Coffee milk variants in revision .3. | Cross-checked the cream and oatmilk values against the original PDF table columns. The variants remain separate rows in the preview. |
 
 | 2026-11-30 | The owner confirmed Android loaded .3. Added the one-choice milk preview and snapshot .4. | Both validators accepted current and older snapshots and rejected seven malformed group cases. The picker still needs an Android interaction check. |
+
+| 2026-11-30 | Verified the milk picker on the Pixel 7 Pro API 33 emulator and compared static and ASP.NET delivery. | Both returned identical snapshot bytes and ETags. The picker switched 90 to 30 kcal and retained its selection. Hosted HTTPS and Android rollback are open. |
 
 Update this checklist and work log when a major step changes status. Before committing, explain the scope, why it matters, and verification. Include recovery notes in the commit message and request approval before pushing.
