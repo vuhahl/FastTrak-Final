@@ -1,3 +1,19 @@
+# Current FastTrak delivery checklist
+
+- [x] Confirm product scope. Personal MAUI app, daily on-device tray, no accounts or tracking, eight initial restaurants, and U.S. national menus with verified Midwest availability.
+- [x] Remove advertising and third-party food search on the separate integration-removal branch.
+- [x] Verify the existing local catalog API returns restaurant and menu data on Windows.
+- [x] Verify the owner can launch FastTrak and see My Tray on the Pixel 7 Pro Android emulator. The owner shared a tray with four items. This confirms the tested configuration.
+- [x] Inventory official menu and candidate nutrition sources for all eight restaurants. See [Catalog sources](FastTrak.Api/CATALOG-SOURCES.md).
+- [ ] Establish the validated Dunkin' pilot and compare delivery options.
+- [ ] Verify refresh, rejection of invalid data, recovery, and the end-to-end emulator path.
+- [ ] Verify supported substitutions, option limits, and half-decaf rules against sources.
+- [ ] Add remaining restaurants and establish an update process for promos and regional availability.
+- [ ] Verify tray reset, on-device retention, and backup behavior.
+- [ ] Verify iPhone and iPad Air 3 builds and complete release checks.
+
+Explain each major change before committing. Record scope, validation, and recovery in the commit body. Ask for approval before pushing. Earlier notes below describe the original API migration plan.
+
 # FastTrak API Development - Senior Architect Guidance
 
 ## Context
