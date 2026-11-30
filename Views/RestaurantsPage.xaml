@@ -4,10 +4,9 @@
              x:Class="FastTrak.Views.RestaurantsPage"
              xmlns:models="clr-namespace:FastTrak.Models"
              xmlns:viewmodels="clr-namespace:FastTrak.ViewModels"
-             xmlns:admob="clr-namespace:Plugin.MauiMTAdmob.Controls;assembly=Plugin.MauiMTAdmob"
              x:DataType="viewmodels:RestaurantsViewModel">
 
-    <Grid RowDefinitions="*,Auto" RowSpacing="0">
+    <Grid RowDefinitions="*">
 
         <!-- MAIN CONTENT -->
         <ScrollView Grid.Row="0">
@@ -150,19 +149,6 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <!-- AdMob Banner -->
-        <Border Grid.Row="1"
-        BackgroundColor="#F3F4F6"
-        HeightRequest="65"
-        StrokeThickness="1"
-        Stroke="#E5E7EB"
-        Padding="10">
-            <Label Text="Ad space reserved. Google AdMob is disabled for now."
-           FontSize="12"
-           TextColor="#555"
-           HorizontalTextAlignment="Center"
-           VerticalTextAlignment="Center" />
-        </Border>
 
     </Grid>
 

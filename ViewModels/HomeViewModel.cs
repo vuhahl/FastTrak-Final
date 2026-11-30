@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FastTrak.Data;
 using FastTrak.Models;
@@ -20,7 +20,7 @@ namespace FastTrak.ViewModels
         private readonly IUserLogRepository _userLog;
 
     /// <summary>
-    /// Items logged for today. Buttons to Open ResturantsPage and FatSecretSearchPage.
+    /// Items logged for today.
     /// </summary>
     public ObservableCollection<LoggedItem> TodayLoggedItems { get; } = new();
 
@@ -130,12 +130,6 @@ namespace FastTrak.ViewModels
     {
         // RestaurantsPage is a ShellContent item
         return Shell.Current.GoToAsync("//RestaurantsPage");
-    }
-
-    [RelayCommand]
-    private Task GoToFatSecretSearchAsync()
-    {
-        return Shell.Current.GoToAsync(nameof(FatSecretSearchPage));
     }
 
     [RelayCommand]
