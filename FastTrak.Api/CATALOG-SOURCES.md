@@ -38,4 +38,26 @@ while source comparison and availability review remain manual.
 
 The snapshot is available in the Development environment at `GET /api/v1/catalog/pilot/dunkin`.
 The response includes an ETag. Send it in If-None-Match to revalidate a saved copy.
-The pilot does not replace the SQL seed. A catalog change requires an API rebuild and restart because the snapshot is embedded. The MAUI app does not consume the pilot yet.
+The pilot does not replace the SQL seed. A catalog change requires an API rebuild and restart because the snapshot is embedded.
+
+## Try the Android preview
+
+Open the solution from the API checkout. Start the API from the repository root with
+Development settings and a loopback listener at port 5050. Use an existing migrated
+local development database.
+
+```powershell
+dotnet run --project .\FastTrak.Api\FastTrak.Api.csproj --launch-profile http --urls http://localhost:5050
+```
+
+1. Run the MAUI app in Debug on the Android emulator.
+2. On Home, open **Catalog preview** from the toolbar or overflow menu. Tap **Refresh menu**.
+3. Confirm that Cookie Butter Cold Brew shows Small, Medium, and Large with 220, 280,
+   and 390 kcal respectively.
+4. Tap **Refresh menu** again. It should say that the saved menu is up to date.
+5. Stop the development API and tap **Refresh menu** again. The last three rows
+   should still be displayed with a refresh-failed message.
+
+Only the Debug Android manifest permits cleartext access to the emulator host alias. The
+preview does not write to the tray or replace the restaurant menu. A release delivery
+path will use HTTPS and needs separate verification.

@@ -14,10 +14,12 @@ Use this file for delivery status. [CLAUDE.md](CLAUDE.md) preserves earlier prop
 
 - [x] Add and verify the development-only catalog endpoint. It serves the pilot and revalidates unchanged snapshots.
 
+- [x] Add a Debug-only Android catalog preview with client-side validation and storage of the last valid snapshot.
+
 ## In progress
 
 - [ ] Confirm the pilot against the restaurant's live menu before publication and document gaps in milk swap and half-decaf evidence.
-- [ ] Add app-side pilot loading with validation and preservation of the last valid snapshot.
+- [ ] Verify download, revalidation, and saved-menu fallback on the Android emulator.
 
 ## Next
 
@@ -45,5 +47,7 @@ Keep missing nutrition distinct from zero. Catalog publication requires source a
 | 2026-11-30 | Added the versioned Dunkin' snapshot and offline validator. | The valid sample passed. Invalid fields, dates, URLs, IDs, and nutrient values were rejected. The snapshot is not publicly served. |
 
 | 2026-11-30 | Added the development-only Dunkin catalog endpoint. | Exact snapshot returned with HTTP 200, unchanged snapshot returned 304, and Production returned 404. Existing restaurant reads passed in both environments. |
+
+| 2026-11-30 | Added a Debug catalog preview and client-side validation. | The client parser verified the three rows and rejected seven malformed cases. Emulator verification is pending. |
 
 Update this checklist and work log when a major step changes status. Before committing, explain the scope, why it matters, and verification. Include recovery notes in the commit message and request approval before pushing.
