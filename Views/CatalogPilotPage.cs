@@ -11,9 +11,12 @@ internal sealed class CatalogPilotPage : ContentPage
     private readonly Button _refresh = new() { Text = "Refresh menu" };
     private readonly Dictionary<string, string> _selections = new(StringComparer.Ordinal);
 
-    public CatalogPilotPage()
+    private readonly PilotRestaurant _restaurant;
+
+    public CatalogPilotPage(PilotRestaurant restaurant)
     {
-        Title = "Dunkin' catalog preview";
+        _restaurant = restaurant;
+        Title = restaurant.Name + " catalog preview";
         _refresh.Clicked += async (_, _) => await RefreshAsync();
         Content = new ScrollView
         {
@@ -32,7 +35,7 @@ internal sealed class CatalogPilotPage : ContentPage
         _status.Text = "Checking the development catalog...";
         try
         {
-            var result = await CatalogPilotClient.RefreshAsync();
+            var result = await CatalogPilotClient.RefreshAsync(_restaurant);
             _status.Text = result.Status;
             _items.Children.Clear();
             _version.Text = "";

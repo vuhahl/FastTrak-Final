@@ -8,3 +8,5 @@
 - Use official sources and record serving units, source dates, and review dates. Keep unavailable values distinct from zero. Publish only verified options and use finished-drink values when available. Favor lightweight, secure delivery with validation, last-good caching, and rollback.
 - The owner tests on the Android emulator and plans to test on an iPhone and iPad Air 3. Distinguish build, HTTP, and actual device results.
 - Explain each major step before committing. Write detailed commit bodies covering scope, rationale, verification, and recovery. Ask for approval before every push. After a push, report what changed and propose the next milestone.
+
+The overnight review branch starts at b3a6947. PilotRestaurants.Available lists the published pilot menus. The development API index is /api/v1/catalog/pilot.

@@ -19,7 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Catalog/dunkin.pilot.json" LogicalName="FastTrak.Api.Catalog.DunkinPilot.json" />
+    <Compile Include="../Services/PilotRestaurants.cs" Link="Catalog/PilotRestaurants.cs" />
+    <EmbeddedResource Include="Catalog/*.pilot.json" LogicalName="FastTrak.Api.Catalog.%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

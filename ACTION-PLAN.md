@@ -79,3 +79,6 @@ Keep missing nutrition distinct from zero. Catalog publication requires source a
 | 2026-11-30 | Verified the milk picker on the Pixel 7 Pro API 33 emulator and compared static and ASP.NET delivery. | Both returned identical snapshot bytes and ETags. The picker switched 90 to 30 kcal and retained its selection. Hosted HTTPS and Android rollback are open. |
 
 Update this checklist and work log when a major step changes status. Before committing, explain the scope, why it matters, and verification. Include recovery notes in the commit message and request approval before pushing.
+
+- [x] Share a reviewed restaurant list between the debug app and development API. Each restaurant has its own route, cache and identity check.
+- [ ] Add a second official source and exercise switching restaurants.

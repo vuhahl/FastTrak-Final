@@ -376,3 +376,5 @@ When resuming work on this project:
 4. Check the Session Log above for recent progress
 5. Reference the Migration Plan phases
 6. Start API before MAUI app: `cd FastTrak.Api && dotnet run --urls "http://*:5050"`
+
+November 30, 2026: The overnight review branch added a shared restaurant directory and per-restaurant preview loading. See ACTION-PLAN.md for delivery status.

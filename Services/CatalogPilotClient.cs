@@ -21,12 +21,12 @@ internal sealed class CatalogPilotClient
     private static readonly HttpClient Http = new(new HttpClientHandler { AllowAutoRedirect = false });
     private static readonly SemaphoreSlim RefreshLock = new(1);
 
-    internal static async Task<PilotResult> RefreshAsync()
+    internal static async Task<PilotResult> RefreshAsync(PilotRestaurant restaurant)
     {
         await RefreshLock.WaitAsync();
         try
         {
-            return await RefreshCoreAsync();
+            return await RefreshCoreAsync(restaurant);
         }
         finally
         {
@@ -34,16 +34,16 @@ internal sealed class CatalogPilotClient
         }
     }
 
-    private static async Task<PilotResult> RefreshCoreAsync()
+    private static async Task<PilotResult> RefreshCoreAsync(PilotRestaurant restaurant)
     {
-        var path = Path.Combine(FileSystem.AppDataDirectory, "dunkin-pilot.json");
+        var path = Path.Combine(FileSystem.AppDataDirectory, restaurant.Id + "-pilot.json");
         byte[]? savedBytes = null;
         PilotSnapshot? saved = null;
         try
         {
             using var file = File.OpenRead(path);
             var bytes = await ReadBoundedAsync(file, CancellationToken.None);
-            saved = Parse(bytes);
+            saved = Parse(bytes, restaurant.Id);
             savedBytes = bytes;
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException)
@@ -57,7 +57,7 @@ internal sealed class CatalogPilotClient
         const string origin = "http://localhost:5050";
 #endif
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(8));
-        using var request = new HttpRequestMessage(HttpMethod.Get, origin + "/api/v1/catalog/pilot/dunkin");
+        using var request = new HttpRequestMessage(HttpMethod.Get, origin + restaurant.Route);
         if (savedBytes is not null)
         {
             var digest = Convert.ToHexString(SHA256.HashData(savedBytes));
@@ -76,7 +76,7 @@ internal sealed class CatalogPilotClient
 
             using var stream = await response.Content.ReadAsStreamAsync(deadline.Token);
             var bytes = await ReadBoundedAsync(stream, deadline.Token);
-            var snapshot = Parse(bytes);
+            var snapshot = Parse(bytes, restaurant.Id);
             var pending = path + ".tmp";
             try
             {
@@ -117,14 +117,14 @@ internal sealed class CatalogPilotClient
         return bytes.ToArray();
     }
 
-    internal static PilotSnapshot Parse(byte[] bytes)
+    internal static PilotSnapshot Parse(byte[] bytes, string expectedId = "dunkin")
     {
         using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 12 });
         CheckDuplicateProperties(document.RootElement);
         var snapshot = document.RootElement.Deserialize<PilotSnapshot>(JsonOptions);
-        if (snapshot is not { SchemaVersion: 1, RestaurantId: "dunkin", Market: "US",
+        if (snapshot is not { SchemaVersion: 1,  Market: "US",
                              Source: { } source, Items.Length: > 0 } ||
-            snapshot.CatalogVersion is not { } version ||
+            snapshot.RestaurantId != expectedId || snapshot.CatalogVersion is not { } version ||
             !Regex.IsMatch(version, @"\A[0-9]{4}-[0-9]{2}-[0-9]{2}\.[1-9][0-9]*\z") ||
             !DateOnly.TryParseExact(version[..10], "yyyy-MM-dd", out var releaseDate) ||
             !Uri.TryCreate(source.Url, UriKind.Absolute, out var url) ||
