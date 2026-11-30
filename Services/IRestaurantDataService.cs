@@ -22,7 +22,6 @@ namespace FastTrak.Services
     ///
     /// WHAT THIS DOES NOT COVER:
     /// - User's logged items (see IUserLogRepository)
-    /// - External food search (see FatSecretService)
     /// </summary>
     public interface IRestaurantDataService
     {

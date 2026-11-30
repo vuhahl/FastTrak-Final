@@ -1,4 +1,4 @@
-﻿using FastTrak.Views;
+using FastTrak.Views;
 
 namespace FastTrak
 {
@@ -10,7 +10,6 @@ namespace FastTrak
             // Register navigation routes for non-tab pages
             Routing.RegisterRoute(nameof(MenuItemsPage), typeof(MenuItemsPage));
             Routing.RegisterRoute(nameof(CustomizationPage), typeof(CustomizationPage));
-            Routing.RegisterRoute(nameof(FatSecretSearchPage), typeof(FatSecretSearchPage));
             Routing.RegisterRoute(nameof(CalculatorPage), typeof(CalculatorPage));
         }
     }

@@ -37,14 +37,6 @@
                     CornerRadius="14"
                     Command="{Binding GoToRestaurantsCommand}" />
 
-            <Button Text="Search with FatService"
-                    BackgroundColor="{StaticResource InfoColor}"
-                    TextColor="White"
-                    FontSize="18"
-                    Padding="14"
-                    CornerRadius="14"
-                    Command="{Binding GoToFatSecretSearchCommand}" />
-
             <Button Text="Open Calculator"
                     BackgroundColor="{StaticResource PrimaryColor}"
                     TextColor="White"

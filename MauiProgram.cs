@@ -6,7 +6,6 @@ using FastTrak.Views;
 using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Controls.Compatibility;
 using Microsoft.Maui.Controls.Compatibility.Hosting;
-using Plugin.MauiMTAdmob;
 
 
 namespace FastTrak
@@ -31,7 +30,6 @@ namespace FastTrak
 
             builder
                 .UseMauiApp<App>()
-                .UseMauiMTAdmob()
 
                 .ConfigureFonts(fonts =>
                 {
@@ -63,7 +61,6 @@ namespace FastTrak
             builder.Services.AddTransient<MenuItemsViewModel>();
             builder.Services.AddTransient<CustomizationViewModel>();
             builder.Services.AddTransient<CalculatorViewModel>();
-            builder.Services.AddTransient<FatSecretSearchViewModel>();
 
             // Pages
             builder.Services.AddTransient<LoadingPage>();
@@ -72,8 +69,6 @@ namespace FastTrak
             builder.Services.AddTransient<MenuItemsPage>();
             builder.Services.AddTransient<CustomizationPage>();
 
-            builder.Services.AddSingleton<FatSecretService>();
-            builder.Services.AddTransient<FatSecretSearchPage>();
             builder.Services.AddTransient<CalculatorPage>();
 
             
