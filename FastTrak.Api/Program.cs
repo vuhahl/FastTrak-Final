@@ -90,6 +90,7 @@ try
     // Swagger UI (development only)
     if (app.Environment.IsDevelopment())
     {
+        app.MapCatalogPilotEndpoints();
         app.UseSwagger();
         app.UseSwaggerUI(options =>
         {

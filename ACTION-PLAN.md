@@ -12,10 +12,12 @@ Use this file for delivery status. [CLAUDE.md](CLAUDE.md) preserves earlier prop
 
 - [x] Create a versioned, source-linked Dunkin' pilot and validate it offline. The pilot covers three sizes of one documented seasonal drink.
 
+- [x] Add and verify the development-only catalog endpoint. It serves the pilot and revalidates unchanged snapshots.
+
 ## In progress
 
 - [ ] Confirm the pilot against the restaurant's live menu before publication and document gaps in milk swap and half-decaf evidence.
-- [ ] Serve the validated pilot through a read-only catalog endpoint for emulator testing.
+- [ ] Add app-side pilot loading with validation and preservation of the last valid snapshot.
 
 ## Next
 
@@ -41,5 +43,7 @@ Keep missing nutrition distinct from zero. Catalog publication requires source a
 | 2026-11-30 | Moved delivery tracking into this file and kept CLAUDE.md for historical context. | The next engineering deliverable is a validated Dunkin' sample and a catalog format. |
 
 | 2026-11-30 | Added the versioned Dunkin' snapshot and offline validator. | The valid sample passed. Invalid fields, dates, URLs, IDs, and nutrient values were rejected. The snapshot is not publicly served. |
+
+| 2026-11-30 | Added the development-only Dunkin catalog endpoint. | Exact snapshot returned with HTTP 200, unchanged snapshot returned 304, and Production returned 404. Existing restaurant reads passed in both environments. |
 
 Update this checklist and work log when a major step changes status. Before committing, explain the scope, why it matters, and verification. Include recovery notes in the commit message and request approval before pushing.

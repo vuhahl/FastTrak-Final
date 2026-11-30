@@ -1,4 +1,4 @@
-﻿# Restaurant catalog sources
+# Restaurant catalog sources
 
 Reviewed November 30, 2026. FastTrak will use U.S. national menus as the baseline and label Midwest or store-specific availability only when the restaurant supports that claim. These links identify candidate sources. No menu rows have been imported or published.
 
@@ -36,4 +36,6 @@ unverified. Nutrition values use kcal, grams, and milligrams as named in the JSO
 null when a source value is unavailable. The validator checks structure and units,
 while source comparison and availability review remain manual.
 
-The snapshot is a development sample. It does not replace the SQL seed or appear in the API.
+The snapshot is available in the Development environment at `GET /api/v1/catalog/pilot/dunkin`.
+The response includes an ETag. Send it in If-None-Match to revalidate a saved copy.
+The pilot does not replace the SQL seed. A catalog change requires an API rebuild and restart because the snapshot is embedded. The MAUI app does not consume the pilot yet.
