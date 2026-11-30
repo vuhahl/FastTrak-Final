@@ -6,6 +6,7 @@ internal sealed record PilotRestaurant(string Id, string Name)
 
     internal static readonly PilotRestaurant[] Available =
     [
-        new("dunkin", "Dunkin'")
+        new("dunkin", "Dunkin'"),
+        new("panda-express", "Panda Express")
     ];
 }

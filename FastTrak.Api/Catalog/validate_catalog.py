@@ -50,7 +50,7 @@ def validate(catalog):
     if isinstance(catalog, dict) and "choiceGroups" in catalog:
         fields += ("choiceGroups",)
     require_fields(catalog, fields, "catalog")
-    require(type(catalog["schemaVersion"]) is int and catalog["schemaVersion"] == 1,
+    require(type(catalog["schemaVersion"]) is int and catalog["schemaVersion"] in (1, 2),
             "unsupported schemaVersion")
     version = catalog["catalogVersion"]
     require(isinstance(version, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}\.[1-9][0-9]*", version),
@@ -65,16 +65,17 @@ def validate(catalog):
     url = urlsplit(source["url"])
     require(url.scheme == "https" and url.hostname and not url.username and not url.password,
             "source.url must be an HTTPS URL without credentials")
-    publication = parse_date(source["publishedOn"], "source.publishedOn")
+    web_table = catalog["schemaVersion"] == 2
+    publication = None if web_table and source["publishedOn"] is None else parse_date(source["publishedOn"], "source.publishedOn")
     review = parse_date(source["reviewedOn"], "source.reviewedOn")
-    require(publication <= review <= release_date, "source dates are out of order")
+    require((publication is None or publication <= review) and review <= release_date, "source dates are out of order")
 
     items = catalog["items"]
     require(isinstance(items, list) and items, "items must be a nonempty array")
     items_by_id = {}
     for index, item in enumerate(items):
         location = f"items[{index}]"
-        require_fields(item, ("id", "name", "serving", "availability", "sourcePage", "nutrition"),
+        require_fields(item, ("id", "name", "serving", "availability", "sourceSection" if web_table else "sourcePage", "nutrition"),
                        location)
         item_id = item["id"]
         require(is_slug(item_id), f"{location}.id must be a lowercase slug")
@@ -84,10 +85,15 @@ def validate(catalog):
         for field in ("name", "serving"):
             require(isinstance(item[field], str) and item[field].strip(),
                     f"{location}.{field} must be nonempty text")
-        require(item["availability"] in ("permanent", "limited-time"),
+        availability = ("listed",) if web_table else ("permanent", "limited-time")
+        require(item["availability"] in availability,
                 f"{location}.availability is unsupported")
-        require(type(item["sourcePage"]) is int and item["sourcePage"] >= 1,
-                f"{location}.sourcePage must be a positive integer")
+        if web_table:
+            require(isinstance(item["sourceSection"], str) and item["sourceSection"].strip(),
+                    f"{location}.sourceSection must name the table section")
+        else:
+            require(type(item["sourcePage"]) is int and item["sourcePage"] >= 1,
+                    f"{location}.sourcePage must be a positive integer")
 
         nutrition = item["nutrition"]
         require_fields(nutrition, NUTRIENTS, f"{location}.nutrition")

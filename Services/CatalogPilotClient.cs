@@ -122,23 +122,25 @@ internal sealed class CatalogPilotClient
         using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 12 });
         CheckDuplicateProperties(document.RootElement);
         var snapshot = document.RootElement.Deserialize<PilotSnapshot>(JsonOptions);
-        if (snapshot is not { SchemaVersion: 1,  Market: "US",
+        if (snapshot is not { SchemaVersion: 1 or 2,  Market: "US",
                              Source: { } source, Items.Length: > 0 } ||
             snapshot.RestaurantId != expectedId || snapshot.CatalogVersion is not { } version ||
             !Regex.IsMatch(version, @"\A[0-9]{4}-[0-9]{2}-[0-9]{2}\.[1-9][0-9]*\z") ||
             !DateOnly.TryParseExact(version[..10], "yyyy-MM-dd", out var releaseDate) ||
             !Uri.TryCreate(source.Url, UriKind.Absolute, out var url) ||
             url.Scheme != Uri.UriSchemeHttps || string.IsNullOrEmpty(url.Host) || url.UserInfo.Length != 0 ||
-            source.PublishedOn > source.ReviewedOn || source.ReviewedOn > releaseDate)
+            (snapshot.SchemaVersion == 1 && source.PublishedOn is null) || source.PublishedOn > source.ReviewedOn || source.ReviewedOn > releaseDate)
             throw new JsonException("Invalid pilot metadata.");
 
         var items = new Dictionary<string, PilotItem>(StringComparer.Ordinal);
         foreach (var item in snapshot.Items)
         {
-            if (item is not { Id: { } id, Nutrition: { } nutrition, SourcePage: > 0 } ||
+            if (item is not { Id: { } id, Nutrition: { } nutrition } ||
                 !Regex.IsMatch(id, @"\A[a-z0-9]+(?:-[a-z0-9]+)*\z") || !items.TryAdd(id, item) ||
                 string.IsNullOrWhiteSpace(item.Name) || string.IsNullOrWhiteSpace(item.Serving) ||
-                item.Availability is not ("permanent" or "limited-time") ||
+                (snapshot.SchemaVersion == 1
+                    ? item.SourcePage is not > 0 || item.SourceSection is not null || item.Availability is not ("permanent" or "limited-time")
+                    : item.SourcePage is not null || string.IsNullOrWhiteSpace(item.SourceSection) || item.Availability != "listed") ||
                 nutrition.CaloriesKcal < 0 || nutrition.ProteinGrams < 0 ||
                 nutrition.CarbohydrateGrams < 0 || nutrition.FatGrams < 0 || nutrition.SodiumMilligrams < 0)
                 throw new JsonException("Invalid pilot item.");
@@ -231,7 +233,7 @@ internal sealed class PilotChoiceOption
 internal sealed class PilotSource
 {
     public required string Url { get; init; }
-    public required DateOnly PublishedOn { get; init; }
+    public required DateOnly? PublishedOn { get; init; }
     public required DateOnly ReviewedOn { get; init; }
 }
 
@@ -241,7 +243,8 @@ internal sealed class PilotItem
     public required string Name { get; init; }
     public required string Serving { get; init; }
     public required string Availability { get; init; }
-    public required int SourcePage { get; init; }
+    public int? SourcePage { get; init; }
+    public string? SourceSection { get; init; }
     public required PilotNutrition Nutrition { get; init; }
 }
 

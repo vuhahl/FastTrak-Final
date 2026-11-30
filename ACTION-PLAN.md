@@ -82,3 +82,11 @@ Update this checklist and work log when a major step changes status. Before comm
 
 - [x] Share a reviewed restaurant list between the debug app and development API. Each restaurant has its own route, cache and identity check.
 - [ ] Add a second official source and exercise switching restaurants.
+
+### November 30 overnight review
+
+- [x] Add Panda Express as the second pilot using eight adult entree rows. Check serving size and all five nutrition values against the official table.
+- [x] Record the table section and review date. Represent its unknown publication date explicitly.
+- [ ] Verify both previews on the emulator, including an offline switch between previously cached menus.
+- [ ] Expand reviewed coverage, then integrate the catalog with the normal menu and daily tray.
+- [x] Both builds passed (Android reported 12 warnings). A loopback host tested the actual endpoint and client parser for index consistency, both downloads, wrong identity rejection, conditional 304 responses and unknown route 404.
