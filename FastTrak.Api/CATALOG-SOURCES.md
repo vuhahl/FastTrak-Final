@@ -61,3 +61,39 @@ dotnet run --project .\FastTrak.Api\FastTrak.Api.csproj --launch-profile http --
 Only the Debug Android manifest permits cleartext access to the emulator host alias. The
 preview does not write to the tray or replace the restaurant menu. A release delivery
 path will use HTTPS and needs separate verification.
+
+## Rehearse a live catalog update
+
+The local rehearsal server serves the same pilot URL as the ASP.NET development API.
+Use one server at a time on port 5050. Run these commands from the repository root.
+
+```powershell
+$pilot = ".\FastTrak.Api\Catalog\dunkin.pilot.json"
+$tool = ".\FastTrak.Api\Catalog\catalog_preview.py"
+$live = Join-Path $env:TEMP "fasttrak-dunkin-live.json"
+python -B $tool publish $pilot $live
+python -B $tool serve $live
+```
+
+After the emulator loads version 2026-11-30.1, open a second terminal in the repository
+root and publish a test revision. This changes the catalog version and preserves the
+restaurant's nutrition values.
+
+```powershell
+$pilot = ".\FastTrak.Api\Catalog\dunkin.pilot.json"
+$tool = ".\FastTrak.Api\Catalog\catalog_preview.py"
+$live = Join-Path $env:TEMP "fasttrak-dunkin-live.json"
+$candidate = Join-Path $env:TEMP "fasttrak-dunkin-candidate.json"
+(Get-Content $pilot -Raw).Replace('"2026-11-30.1"', '"2026-11-30.2"') |
+    Set-Content $candidate -Encoding ascii
+python -B $tool publish $candidate $live
+```
+
+Refresh on the emulator. The new version should appear with the same three servings.
+To roll back, run `python -B $tool publish $pilot $live` and refresh again. Keep the
+original candidate available for rollback. A failed validation leaves the served
+snapshot in place. The publisher replaces the file atomically after validation.
+
+The rehearsal server binds to loopback and serves just the pilot route. It is a local
+test tool. Public hosting, HTTPS, publishing access, and the live menu data review are
+separate milestones.

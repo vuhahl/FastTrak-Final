@@ -16,10 +16,14 @@ Use this file for delivery status. [CLAUDE.md](CLAUDE.md) preserves earlier prop
 
 - [x] Add a Debug-only Android catalog preview with client-side validation and storage of the last valid snapshot.
 
+- [x] Rehearse static catalog publication on loopback. Verify conditional reads, a live version change, rejection of an invalid candidate, and rollback.
+
 ## In progress
 
 - [ ] Confirm the pilot against the restaurant's live menu before publication and document gaps in milk swap and half-decaf evidence.
-- [ ] Verify download, revalidation, and saved-menu fallback on the Android emulator.
+- [x] Verify the first download and save on the Pixel 7 Pro Android emulator. The owner confirmed all three sizes were displayed.
+- [x] Verify revalidation on the Android emulator. The owner confirmed the saved menu was reported up to date.
+- [x] Verify that the Android preview retains the saved menu while the API is stopped. The owner confirmed the expected fallback message.
 
 ## Next
 
@@ -49,5 +53,9 @@ Keep missing nutrition distinct from zero. Catalog publication requires source a
 | 2026-11-30 | Added the development-only Dunkin catalog endpoint. | Exact snapshot returned with HTTP 200, unchanged snapshot returned 304, and Production returned 404. Existing restaurant reads passed in both environments. |
 
 | 2026-11-30 | Added a Debug catalog preview and client-side validation. | The client parser verified the three rows and rejected seven malformed cases. Emulator verification is pending. |
+
+| 2026-11-30 | The owner verified the first pilot download on the Pixel 7 Pro Android emulator. | Screenshot showed all three sizes and the successful save message. A second refresh confirmed the saved menu was up to date. The owner confirmed the expected API-down fallback message. |
+
+| 2026-11-30 | Verified Android outage fallback and rehearsed a static catalog update locally. | One running server served two versions, rejected an invalid candidate, and rolled back. The Android live-update check and production HTTPS hosting remain open. |
 
 Update this checklist and work log when a major step changes status. Before committing, explain the scope, why it matters, and verification. Include recovery notes in the commit message and request approval before pushing.
