@@ -46,8 +46,10 @@ def is_slug(value):
 
 
 def validate(catalog):
-    require_fields(catalog, ("schemaVersion", "catalogVersion", "restaurantId", "market",
-                             "source", "items"), "catalog")
+    fields = ("schemaVersion", "catalogVersion", "restaurantId", "market", "source", "items")
+    if isinstance(catalog, dict) and "choiceGroups" in catalog:
+        fields += ("choiceGroups",)
+    require_fields(catalog, fields, "catalog")
     require(type(catalog["schemaVersion"]) is int and catalog["schemaVersion"] == 1,
             "unsupported schemaVersion")
     version = catalog["catalogVersion"]
@@ -69,15 +71,15 @@ def validate(catalog):
 
     items = catalog["items"]
     require(isinstance(items, list) and items, "items must be a nonempty array")
-    seen = set()
+    items_by_id = {}
     for index, item in enumerate(items):
         location = f"items[{index}]"
         require_fields(item, ("id", "name", "serving", "availability", "sourcePage", "nutrition"),
                        location)
         item_id = item["id"]
         require(is_slug(item_id), f"{location}.id must be a lowercase slug")
-        require(item_id not in seen, f"duplicate item id: {item_id}")
-        seen.add(item_id)
+        require(item_id not in items_by_id, f"duplicate item id: {item_id}")
+        items_by_id[item_id] = item
 
         for field in ("name", "serving"):
             require(isinstance(item[field], str) and item[field].strip(),
@@ -93,6 +95,41 @@ def validate(catalog):
             # Null is unavailable. Zero remains a measured value.
             require(value is None or (type(value) in (int, float) and 0 <= value < float("inf")),
                     f"{location}.nutrition.{field} must be a nonnegative finite number or null")
+
+
+    validate_choice_groups(catalog.get("choiceGroups", []), items_by_id)
+
+
+def validate_choice_groups(groups, items):
+    require(isinstance(groups, list), "choiceGroups must be an array")
+    group_ids = set()
+    assigned_items = set()
+    for index, group in enumerate(groups):
+        location = f"choiceGroups[{index}]"
+        require_fields(group, ("id", "name", "label", "options"), location)
+        group_id = group["id"]
+        require(is_slug(group_id) and group_id not in group_ids, f"{location} has an invalid or duplicate id")
+        group_ids.add(group_id)
+        for field in ("name", "label"):
+            require(isinstance(group[field], str) and group[field].strip(), f"{location}.{field} must be nonempty text")
+
+        options = group["options"]
+        require(isinstance(options, list) and len(options) >= 2, f"{location} needs at least two options")
+        labels = set()
+        servings = set()
+        for option in options:
+            require_fields(option, ("label", "itemId"), f"{location}.options")
+            label = option["label"]
+            item_id = option["itemId"]
+            require(isinstance(label, str) and label.strip() and label not in labels,
+                    f"{location} has an invalid or duplicate option label")
+            require(is_slug(item_id) and item_id in items and item_id not in assigned_items,
+                    f"{location} references an unknown or previously assigned item")
+            labels.add(label)
+            assigned_items.add(item_id)
+            item = items[item_id]
+            servings.add((item["serving"], item["availability"]))
+        require(len(servings) == 1, f"{location} options must have the same serving and availability")
 
 
 def main():

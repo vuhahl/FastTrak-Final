@@ -132,11 +132,11 @@ internal sealed class CatalogPilotClient
             source.PublishedOn > source.ReviewedOn || source.ReviewedOn > releaseDate)
             throw new JsonException("Invalid pilot metadata.");
 
-        var ids = new HashSet<string>(StringComparer.Ordinal);
+        var items = new Dictionary<string, PilotItem>(StringComparer.Ordinal);
         foreach (var item in snapshot.Items)
         {
             if (item is not { Id: { } id, Nutrition: { } nutrition, SourcePage: > 0 } ||
-                !Regex.IsMatch(id, @"\A[a-z0-9]+(?:-[a-z0-9]+)*\z") || !ids.Add(id) ||
+                !Regex.IsMatch(id, @"\A[a-z0-9]+(?:-[a-z0-9]+)*\z") || !items.TryAdd(id, item) ||
                 string.IsNullOrWhiteSpace(item.Name) || string.IsNullOrWhiteSpace(item.Serving) ||
                 item.Availability is not ("permanent" or "limited-time") ||
                 nutrition.CaloriesKcal < 0 || nutrition.ProteinGrams < 0 ||
@@ -144,7 +144,40 @@ internal sealed class CatalogPilotClient
                 throw new JsonException("Invalid pilot item.");
         }
 
+        ValidateChoiceGroups(snapshot.ChoiceGroups, items);
         return snapshot;
+    }
+
+    private static void ValidateChoiceGroups(
+        PilotChoiceGroup[]? groups, IReadOnlyDictionary<string, PilotItem> items)
+    {
+        if (groups is null)
+            throw new JsonException("Choice groups must be an array.");
+
+        var groupIds = new HashSet<string>(StringComparer.Ordinal);
+        var assignedItems = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var group in groups)
+        {
+            if (group is not { Id: { } groupId, Options.Length: >= 2 } ||
+                !Regex.IsMatch(groupId, @"\A[a-z0-9]+(?:-[a-z0-9]+)*\z") || !groupIds.Add(groupId) ||
+                string.IsNullOrWhiteSpace(group.Name) || string.IsNullOrWhiteSpace(group.Label))
+                throw new JsonException("Invalid catalog choice group.");
+
+            var labels = new HashSet<string>(StringComparer.Ordinal);
+            var servings = new HashSet<(string Size, string Availability)>();
+            foreach (var option in group.Options)
+            {
+                if (option is not { ItemId: { } itemId, Label: { } label } ||
+                    string.IsNullOrWhiteSpace(label) || !labels.Add(label) ||
+                    !items.TryGetValue(itemId, out var item) || !assignedItems.Add(itemId))
+                    throw new JsonException("Invalid catalog choice option.");
+
+                servings.Add((item.Serving, item.Availability));
+            }
+
+            if (servings.Count != 1)
+                throw new JsonException("Choice options must have the same serving and availability.");
+        }
     }
 
     private static void CheckDuplicateProperties(JsonElement element)
@@ -178,6 +211,21 @@ internal sealed class PilotSnapshot
     public required string Market { get; init; }
     public required PilotSource Source { get; init; }
     public required PilotItem[] Items { get; init; }
+    public PilotChoiceGroup[] ChoiceGroups { get; init; } = [];
+}
+
+internal sealed class PilotChoiceGroup
+{
+    public required string Id { get; init; }
+    public required string Name { get; init; }
+    public required string Label { get; init; }
+    public required PilotChoiceOption[] Options { get; init; }
+}
+
+internal sealed class PilotChoiceOption
+{
+    public required string Label { get; init; }
+    public required string ItemId { get; init; }
 }
 
 internal sealed class PilotSource

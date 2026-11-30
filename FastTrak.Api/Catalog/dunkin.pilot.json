@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-11-30.3",
+  "catalogVersion": "2026-11-30.4",
   "restaurantId": "dunkin",
   "market": "US",
   "source": {
@@ -8,6 +8,17 @@
     "publishedOn": "2026-10-28",
     "reviewedOn": "2026-11-30"
   },
+  "choiceGroups": [
+    {
+      "id": "hot-coffee-milk-medium",
+      "name": "Medium Hot Coffee",
+      "label": "Milk choice",
+      "options": [
+        { "label": "Cream", "itemId": "hot-coffee-cream-medium" },
+        { "label": "Oatmilk", "itemId": "hot-coffee-oatmilk-medium" }
+      ]
+    }
+  ],
   "items": [
     {
       "id": "cookie-butter-cold-brew-small",

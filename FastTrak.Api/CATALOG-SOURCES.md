@@ -52,9 +52,9 @@ dotnet run --project .\FastTrak.Api\FastTrak.Api.csproj --launch-profile http --
 
 1. Run the MAUI app in Debug on the Android emulator.
 2. On Home, open **Catalog preview** from the toolbar or overflow menu. Tap **Refresh menu**.
-3. Confirm that Cookie Butter Cold Brew shows 220, 280, and 390 kcal. The two Medium Hot Coffee entries should show 90 kcal with cream and 30 kcal with oatmilk.
+3. Confirm that Cookie Butter Cold Brew shows 220, 280, and 390 kcal. Under Medium Hot Coffee, select Cream (90 kcal), then Oatmilk (30 kcal). One set of nutrition values should be visible at a time.
 4. Tap **Refresh menu** again. It should say that the saved menu is up to date.
-5. Stop the development API and tap **Refresh menu** again. The last five rows
+5. Stop the development API and tap **Refresh menu** again. The cold brew rows and milk choice
    should still be displayed with a refresh-failed message.
 
 Only the Debug Android manifest permits cleartext access to the emulator host alias. The
@@ -74,7 +74,7 @@ python -B $tool publish $pilot $live
 python -B $tool serve $live
 ```
 
-After the emulator loads version 2026-11-30.3, open a second terminal in the repository
+After the emulator loads version 2026-11-30.4, open a second terminal in the repository
 root and publish a test revision. This changes the catalog version and preserves the
 restaurant's nutrition values.
 
@@ -83,7 +83,7 @@ $pilot = ".\FastTrak.Api\Catalog\dunkin.pilot.json"
 $tool = ".\FastTrak.Api\Catalog\catalog_preview.py"
 $live = Join-Path $env:TEMP "fasttrak-dunkin-live.json"
 $candidate = Join-Path $env:TEMP "fasttrak-dunkin-candidate.json"
-(Get-Content $pilot -Raw).Replace('"2026-11-30.3"', '"2026-11-30.4"') |
+(Get-Content $pilot -Raw).Replace('"2026-11-30.4"', '"2026-11-30.5"') |
     Set-Content $candidate -Encoding ascii
 python -B $tool publish $candidate $live
 ```
@@ -115,4 +115,4 @@ Reviewed November 30, 2026.
   Half regular and half decaf for a separate hot coffee order still needs evidence
   that the combination is offered and that its serving inputs are comparable.
 
-The two Medium Hot Coffee variants appear as separate preview rows. They are published finished drinks and do not represent additive nutrition or an inferred ingredient portion. A single-choice control is the next pilot step.
+The Medium Hot Coffee picker uses two published finished-drink rows. Selecting an option replaces the visible nutrition. A new Debug build is required for choiceGroups. An older preview rejects the extra field and keeps its last validated copy.
