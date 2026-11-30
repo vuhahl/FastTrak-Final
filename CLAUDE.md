@@ -1,18 +1,15 @@
-# Current FastTrak delivery checklist
+# FastTrak project background
 
-- [x] Confirm product scope. Personal MAUI app, daily on-device tray, no accounts or tracking, eight initial restaurants, and U.S. national menus with verified Midwest availability.
-- [x] Remove advertising and third-party food search on the separate integration-removal branch.
-- [x] Verify the existing local catalog API returns restaurant and menu data on Windows.
-- [x] Verify the owner can launch FastTrak and see My Tray on the Pixel 7 Pro Android emulator. The owner shared a tray with four items. This confirms the tested configuration.
-- [x] Inventory official menu and candidate nutrition sources for all eight restaurants. See [Catalog sources](FastTrak.Api/CATALOG-SOURCES.md).
-- [ ] Establish the validated Dunkin' pilot and compare delivery options.
-- [ ] Verify refresh, rejection of invalid data, recovery, and the end-to-end emulator path.
-- [ ] Verify supported substitutions, option limits, and half-decaf rules against sources.
-- [ ] Add remaining restaurants and establish an update process for promos and regional availability.
-- [ ] Verify tray reset, on-device retention, and backup behavior.
-- [ ] Verify iPhone and iPad Air 3 builds and complete release checks.
+This file preserves earlier proposals and context. See [ACTION-PLAN.md](ACTION-PLAN.md) for the current checklist and work log.
 
-Explain each major change before committing. Record scope, validation, and recovery in the commit body. Ask for approval before pushing. Earlier notes below describe the original API migration plan.
+## Work completed since the original proposal
+
+- The REST API was implemented and connected to the MAUI app. LocalDB returned restaurant and menu data during development checks.
+- AdMob and external food search were removed on a separate branch.
+- The owner confirmed FastTrak opens and showed a four-item tray from the Pixel 7 Pro Android emulator.
+- Official catalog entry points for the first eight restaurants were documented in [Catalog sources](FastTrak.Api/CATALOG-SOURCES.md).
+
+## Original proposal
 
 # FastTrak API Development - Senior Architect Guidance
 

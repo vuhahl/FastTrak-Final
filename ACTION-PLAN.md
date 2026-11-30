@@ -1,0 +1,41 @@
+﻿# FastTrak action plan and work log
+
+Use this file for delivery status. [CLAUDE.md](CLAUDE.md) preserves earlier proposals and project background. The API work is on feature/api-migration.
+
+## Done
+
+- [x] Read the codebase and agree on the product scope.
+- [x] Remove advertising and external food search on the integration-removal branch.
+- [x] Verify that the existing API returns restaurant and menu data from LocalDB on Windows.
+- [x] Record the owner's successful Pixel 7 Pro emulator launch and four-item My Tray result.
+- [x] Inventory official menu and nutrition entry points for all eight restaurants in [Catalog sources](FastTrak.Api/CATALOG-SOURCES.md).
+
+## In progress
+
+- [ ] Prepare the Dunkin' pilot. Confirm a small sample against the official guide, including portions, publication dates, and nutrient units. Document gaps in milk swap and half-decaf evidence.
+- [ ] Define a versioned catalog format and validate the pilot dataset before serving it.
+
+## Next
+
+- [ ] Compare the existing SQL-backed API with a small hosted HTTPS catalog. Measure first load and repeat load and test a failed refresh.
+- [ ] Verify the Android app can load a new menu version without a rebuild. Check that invalid downloads leave the last valid menu available and that an earlier version can be restored.
+- [ ] Verify an ingredient replacement, item-specific choice limits, and a split drink using source-backed portions and availability.
+- [ ] Add the other seven restaurants and establish a review routine for promos and verified Midwest differences.
+- [ ] Confirm daily tray reset, local retention, and backup behavior.
+- [ ] Verify iPhone and iPad Air 3 builds and finish network, privacy, dependency, and catalog-integrity checks.
+
+## Scope and release checks
+
+The eight initial chains are McDonald's, Dunkin', Wendy's, Culver's, Panda Express, Potbelly, Qdoba, and Wingstop. Use national U.S. menus as the baseline and label regional availability when verified. Keep today's tray on-device. The app requires no accounts, analytics, advertising, or device location.
+
+Keep missing nutrition distinct from zero. Catalog publication requires source and portion review, validation, and a known-good version for rollback. Publish access stays separate from app-facing reads.
+
+## Work log
+
+| Date | Change | Verification or follow-up |
+|---|---|---|
+| 2026-11-30 | Removed advertising and food search on the separate integration-removal branch. | Android compiled. The owner later confirmed the app ran on their emulator and shared My Tray output. |
+| 2026-11-30 | Created a separate checkout of the existing API branch and documented eight official source entry points in commit ee4b99b. | No menu rows were imported. Dunkin' is the first source to validate. |
+| 2026-11-30 | Moved delivery tracking into this file and kept CLAUDE.md for historical context. | The next engineering deliverable is a validated Dunkin' sample and a catalog format. |
+
+Update this checklist and work log when a major step changes status. Before committing, explain the scope, why it matters, and verification. Include recovery notes in the commit message and request approval before pushing.
